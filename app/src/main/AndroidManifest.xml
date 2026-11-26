@@ -16,6 +16,7 @@
         android:theme="@style/Theme.P11">
         <activity
             android:name=".MainActivity"
+            android:usesCleartextTraffic="true"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.P11"
