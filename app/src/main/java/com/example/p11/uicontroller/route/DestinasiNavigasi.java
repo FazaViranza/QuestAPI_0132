@@ -1,4 +1,7 @@
 package com.example.p11.uicontroller.route;
 
-public interface DestinasiNavigasi {
++.
+interface DestinasiNavigasi {
+    val route: String
+    val titleRes: Int
 }
