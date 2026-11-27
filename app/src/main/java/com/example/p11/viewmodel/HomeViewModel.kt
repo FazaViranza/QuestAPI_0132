@@ -1,25 +1,30 @@
 package com.example.p11.viewmodel
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mydatasiswa.modeldata.DataSiswa
-import com.example.mydatasiswa.repositori.RepositoryDataSiswa
+import com.example.p11.modeldata.DataSiswa
+import com.example.p11.repositori.RepositoryDataSiswa
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import retrofit2.HttpException
-import java.io.IOException
 
 sealed interface StatusUiSiswa {
-    data class Success(val siswa: List<DataSiswa> = listOf()) : StatusUiSiswa
-    object Error : StatusUiSiswa
+    data class Success(val siswa: List<DataSiswa>) : StatusUiSiswa
     object Loading : StatusUiSiswa
+    object Error : StatusUiSiswa
 }
 
-class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
-    var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
-        private set
+class HomeViewModel(
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
+
+    private val _listSiswa = MutableStateFlow<StatusUiSiswa>(
+        StatusUiSiswa.Loading
+    )
+
+    val listSiswa: StateFlow<StatusUiSiswa> =
+        _listSiswa.asStateFlow()
 
     init {
         loadSiswa()
@@ -27,15 +32,13 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
 
     fun loadSiswa() {
         viewModelScope.launch {
-            listSiswa = StatusUiSiswa.Loading
-            listSiswa = try {
-                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
-            } catch (e: IOException) {
-                StatusUiSiswa.Error
-            } catch (e: HttpException) {
-                StatusUiSiswa.Error
+            _listSiswa.value = StatusUiSiswa.Loading
+
+            try {
+                val data = repositoryDataSiswa.getDataSiswa()
+                _listSiswa.value = StatusUiSiswa.Success(data)
             } catch (e: Exception) {
-                StatusUiSiswa.Error
+                _listSiswa.value = StatusUiSiswa.Error
             }
         }
     }
