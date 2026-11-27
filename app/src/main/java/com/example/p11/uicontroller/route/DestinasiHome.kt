@@ -1,8 +1,9 @@
+
 package com.example.p11.uicontroller.route
 
 import com.example.p11.R
 
-object DestinasiHome {
+object DestinasiHome : DestinasiNavigasi {
 
     override val route = "home"
 
