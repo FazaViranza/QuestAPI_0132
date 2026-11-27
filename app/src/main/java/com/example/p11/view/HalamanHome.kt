@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.example.p11.modeldata.DataSiswa
-import com.example.p11.ui.komponen.SiswaTopAppBar
+import com.example.p11.view.SiswaTopAppBar
 import com.example.p11.viewmodel.HomeViewModel
 import com.example.p11.viewmodel.PenyediaViewModel
 import com.example.p11.viewmodel.StatusUiSiswa

@@ -1,5 +1,4 @@
-package com.example.p11.uicontroller.route;
-
+package com.example.p11.uicontroller.route
 
 interface DestinasiNavigasi {
     val route: String
