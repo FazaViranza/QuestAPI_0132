@@ -36,7 +36,8 @@ fun EditSiswaScreen(
         modifier = modifier
     ) { innerPadding ->
         EntrySiswaBody(
-            uiStateSiswa = viewModel.uiStateSiswa,
+            detailSiswa = viewModel.uiStateSiswa.detailSiswa,
+            isEntryValid = viewModel.uiStateSiswa.isEntryValid,
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
