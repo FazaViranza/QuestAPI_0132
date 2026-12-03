@@ -7,12 +7,14 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 
 interface ServiceApiSiswa {
+    suspend fun postSiswa(@Body dataSiswa: DataSiswa): retrofit2.Response<Void>
 
-    @GET("bacaTeman.php")
-    suspend fun getSiswa(): List<DataSiswa>
+    @GET("baca1Teman.php/{id}")
+    suspend fun getSatuSiswa(@Query("id") id: Int): DataSiswa
 
-    @POST("insertTM.php")
-    suspend fun postSiswa(
-        @Body dataSiswa: DataSiswa
-    ): Response<Void>
+    @PUT("editTM.php/{id}")
+    suspend fun editSatuSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa): retrofit2.Response<Void>
+
+    @DELETE("deleteTM.php/{id}")
+    suspend fun hapusSatuSiswa(@Query("id") id: Int): retrofit2.Response<Void>
 }
