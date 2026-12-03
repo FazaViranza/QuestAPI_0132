@@ -20,16 +20,10 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.p11.view.SiswaTopAppBar
 import com.example.p11.viewmodel.DetailSiswa
 import com.example.p11.viewmodel.EntryViewModel
 import com.example.p11.viewmodel.PenyediaViewModel
 import kotlinx.coroutines.launch
-import com.example.p11.uicontroller.route.DestinasiEntry
-import com.example.p11.viewmodel.EntryViewModel
-import com.example.p11.viewmodel.PenyediaViewModel
-import com.example.p11.viewmodel.UIStateSiswa
-import com.example.p11.viewmodel.DetailSiswa
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

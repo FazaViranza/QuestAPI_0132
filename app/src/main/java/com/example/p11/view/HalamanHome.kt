@@ -1,5 +1,7 @@
+
 package com.example.p11.view
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.example.p11.modeldata.DataSiswa
-import com.example.p11.view.SiswaTopAppBar
 import com.example.p11.viewmodel.HomeViewModel
 import com.example.p11.viewmodel.PenyediaViewModel
 import com.example.p11.viewmodel.StatusUiSiswa
@@ -73,10 +74,10 @@ fun HomeScreen(
             }
         }
     ) { innerPadding ->
-
         HomeBody(
             statusUiSiswa = statusUiSiswa,
             retryAction = viewModel::loadSiswa,
+            navigateToItemUpdate = navigateToItemUpdate,
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
@@ -88,6 +89,7 @@ fun HomeScreen(
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
     retryAction: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -101,7 +103,8 @@ fun HomeBody(
 
             is StatusUiSiswa.Success -> {
                 DaftarSiswa(
-                    itemSiswa = statusUiSiswa.siswa
+                    itemSiswa = statusUiSiswa.siswa,
+                    navigateToItemUpdate = navigateToItemUpdate
                 )
             }
 
@@ -125,6 +128,7 @@ fun HomeBody(
 @Composable
 fun DaftarSiswa(
     itemSiswa: List<DataSiswa>,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -136,6 +140,9 @@ fun DaftarSiswa(
         ) { siswa ->
             ItemSiswa(
                 siswa = siswa,
+                onItemClick = {
+                    navigateToItemUpdate(siswa.id)
+                },
                 modifier = Modifier.padding(8.dp)
             )
         }
@@ -145,10 +152,15 @@ fun DaftarSiswa(
 @Composable
 fun ItemSiswa(
     siswa: DataSiswa,
+    onItemClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable {
+                onItemClick()
+            },
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp
         )
