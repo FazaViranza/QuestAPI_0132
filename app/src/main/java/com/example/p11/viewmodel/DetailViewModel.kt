@@ -9,7 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.p11.modeldata.DataSiswa
 import com.example.p11.repositori.RepositoryDataSiswa
-import com.example.p11.uicontroller.DestinasiDetail
+import com.example.p11.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import retrofit2.Response

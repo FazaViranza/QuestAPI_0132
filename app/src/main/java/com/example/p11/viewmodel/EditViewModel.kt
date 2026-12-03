@@ -11,7 +11,7 @@ import com.example.p11.modeldata.UIStateSiswa
 import com.example.p11.modeldata.toDataSiswa
 import com.example.p11.modeldata.toUiStateSiswa
 import com.example.p11.repositori.RepositoryDataSiswa
-import com.example.p11.uicontroller.DestinasiDetail
+import com.example.p11.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import retrofit2.Response
 

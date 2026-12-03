@@ -25,6 +25,11 @@ import com.example.p11.viewmodel.DetailSiswa
 import com.example.p11.viewmodel.EntryViewModel
 import com.example.p11.viewmodel.PenyediaViewModel
 import kotlinx.coroutines.launch
+import com.example.p11.uicontroller.route.DestinasiEntry
+import com.example.p11.viewmodel.EntryViewModel
+import com.example.p11.viewmodel.PenyediaViewModel
+import com.example.p11.viewmodel.UIStateSiswa
+import com.example.p11.viewmodel.DetailSiswa
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
