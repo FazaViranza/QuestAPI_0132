@@ -32,18 +32,19 @@ class EntryViewModel(
         )
     }
 
-    suspend fun addSiswa() {
-        if (validasiInput()) {
-            val sip: Response<Void> =
-                repositoryDataSiswa.postDataSiswa(
+    suspend fun addSiswa(): Boolean {
+        return try {
+            if (!validasiInput()) {
+                false
+            } else {
+                val response = repositoryDataSiswa.postDataSiswa(
                     uiStateSiswa.detailSiswa.toDataSiswa()
                 )
 
-            if (sip.isSuccessful) {
-                println("Sukses Tambah Data: ${sip.message()}")
-            } else {
-                println("Gagal tambah data: ${sip.errorBody()}")
+                response.isSuccessful
             }
+        } catch (e: Exception) {
+            false
         }
     }
 }
