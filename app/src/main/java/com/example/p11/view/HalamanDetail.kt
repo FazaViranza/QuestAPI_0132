@@ -127,8 +127,9 @@ fun DetailSiswaScreen(
                                     onClick = {
                                         showDeleteConfirmation = false
                                         coroutineScope.launch {
-                                            viewModel.hapusSatuSiswa()
-                                            navigateBack()
+                                            if (viewModel.hapusSatuSiswa()) {
+                                                navigateBack()
+                                            }
                                         }
                                     }
                                 ) {
